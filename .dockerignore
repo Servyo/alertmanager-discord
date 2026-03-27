@@ -1,0 +1,5 @@
+venv/
+.env
+test.json
+__pycache__/
+*.pyc
