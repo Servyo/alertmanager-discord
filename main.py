@@ -116,19 +116,6 @@ def build_alert_embed(alert: dict) -> dict:
                 "value":  truncate(value),
             })
 
-    # Labels as bullet list under Details (alertname already in header)
-    # skip_labels = {"alertname"}
-    # label_lines = [
-    #     f"• *{k}:* `{v}`"
-    #     for k, v in sorted(labels.items())
-    #     if k not in skip_labels and not k.startswith("container_label_")
-    # ]
-    # embed["fields"].append({
-    #     "name":   "*Details:*",
-    #     "value":  truncate("\n".join(label_lines)) if label_lines else "-",
-    #     "inline": False,
-    # })
-
     if alert.get("startsAt") and alert["startsAt"] != "0001-01-01T00:00:00Z":
         embed["timestamp"] = alert["startsAt"]
 
