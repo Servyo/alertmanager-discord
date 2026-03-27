@@ -72,13 +72,13 @@ def build_header_embed(data: dict) -> dict:
     common_labels = data.get("commonLabels", {})
     external_url  = data.get("externalURL", "")
 
-    firing_count = sum(1 for a in alerts if a.get("status") == "firing")
+    notification_count = sum(1 for a in alerts if a.get("status") == "firing" or a.get("status") == "resolved")
     alertname    = group_labels.get("alertname") or common_labels.get("alertname", "Unknown")
     icon         = severity_icon(common_labels, status)
     status_str   = "FIRING" if status == "firing" else "RESOLVED"
 
     embed: dict = {
-        "title": f"[{status_str}:{firing_count}] {alertname} {icon}",
+        "title": f"[{status_str}:{notification_count}] {alertname} {icon}",
         "color": status_color(status),
     }
 
